@@ -7,12 +7,29 @@ import { SavedRecipes } from '@/components/saved-recipes';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { ChefHat } from 'lucide-react';
+import { SplashScreen } from '@/components/splash-screen';
+import { RecipeDetailDialog } from '@/components/recipe-detail-dialog';
+import { getRecipeDetails } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import type { GetRecipeDetailsOutput } from '@/ai/flows/get-recipe-details';
 
 export default function Home() {
+  const [showSplash, setShowSplash] = useState(true);
   const [suggestedRecipes, setSuggestedRecipes] = useState<string[]>([]);
   const [savedRecipes, setSavedRecipes] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedRecipe, setSelectedRecipe] = useState<string | null>(null);
+  const [recipeDetails, setRecipeDetails] = useState<GetRecipeDetailsOutput | null>(null);
+  const [isDetailLoading, setIsDetailLoading] = useState(false);
+  const { toast } = useToast();
   
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     try {
       const storedRecipes = localStorage.getItem('savedRecipes');
@@ -48,6 +65,26 @@ export default function Home() {
       console.error("Failed to save recipes to localStorage", e);
     }
   };
+  
+  const handleRecipeClick = async (recipeName: string) => {
+    setSelectedRecipe(recipeName);
+    setIsDetailLoading(true);
+    const result = await getRecipeDetails({ recipeName });
+    if (result.error) {
+        toast({
+            title: 'Error getting recipe details',
+            description: result.error,
+            variant: 'destructive',
+        });
+    } else {
+        setRecipeDetails(result.recipe || null);
+    }
+    setIsDetailLoading(false);
+  };
+
+  if (showSplash) {
+    return <SplashScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -95,6 +132,7 @@ export default function Home() {
             <RecipeList
               recipes={suggestedRecipes}
               onSave={handleToggleSave}
+              onRecipeClick={handleRecipeClick}
               savedRecipes={savedRecipes}
             />
           </div>
@@ -110,6 +148,17 @@ export default function Home() {
           </div>
         )}
       </main>
+      <RecipeDetailDialog 
+        open={!!selectedRecipe}
+        onOpenChange={(isOpen) => {
+          if(!isOpen) {
+            setSelectedRecipe(null);
+            setRecipeDetails(null);
+          }
+        }}
+        recipe={recipeDetails}
+        isLoading={isDetailLoading}
+      />
     </div>
   );
 }

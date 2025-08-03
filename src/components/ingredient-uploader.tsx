@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Camera, Mic, Loader2, Wand2 } from 'lucide-react';
+import { Camera, Loader2, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,10 +18,8 @@ interface IngredientUploaderProps {
 export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploaderProps) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [dietaryPreferences, setDietaryPreferences] = useState('');
-  const [isListening, setIsListening] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -35,8 +33,8 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
     }
   };
 
-  const handleSubmit = async (event?: React.FormEvent<HTMLFormElement>) => {
-    event?.preventDefault();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
     if (!photo) {
       toast({
@@ -74,61 +72,11 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
       setIsSubmitting(false);
     }
   };
-  
-  useEffect(() => {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.lang = 'en-US';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onresult = (event) => {
-      const command = event.results[0][0].transcript.toLowerCase();
-      if (command.includes('find recipe') || command.includes('find recipes')) {
-        toast({ title: 'Voice command received!', description: 'Finding recipes for you...' });
-        formRef.current?.requestSubmit();
-      } else {
-        toast({ title: 'Command not recognized', description: `We heard "${command}", try saying "Find recipes".`, variant: 'destructive' });
-      }
-    };
-
-    recognition.onerror = (event) => {
-        if(event.error !== 'no-speech') {
-            toast({ title: 'Voice Recognition Error', description: event.error, variant: 'destructive' });
-        }
-    };
-    
-    recognition.onend = () => {
-        setIsListening(false);
-    }
-
-    if (isListening) {
-      recognition.start();
-    }
-    
-    return () => {
-      recognition.abort();
-    }
-  }, [isListening, toast]);
-
-
-  const handleMicClick = () => {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-        toast({ title: 'Unsupported Browser', description: 'Voice recognition is not supported by your browser.', variant: 'destructive' });
-        return;
-    }
-    setIsListening(prevState => !prevState);
-  }
 
   return (
     <Card className="overflow-hidden shadow-lg transition-shadow hover:shadow-xl bg-card">
       <CardContent className="p-6">
-        <form ref={formRef} onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-8 items-center">
+        <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-8 items-center">
           <div
             className="relative aspect-video w-full border-2 border-dashed border-muted-foreground/50 rounded-lg flex items-center justify-center cursor-pointer hover:border-primary transition-colors bg-background"
             onClick={() => fileInputRef.current?.click()}
@@ -165,13 +113,9 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-                <Button type="submit" size="lg" className="w-full sm:w-auto flex-grow" disabled={!photo || isSubmitting}>
+                <Button type="submit" size="lg" className="w-full" disabled={!photo || isSubmitting}>
                    {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin"/> : <Wand2 className="mr-2 h-5 w-5"/>}
                    {isSubmitting ? 'Thinking...' : 'Find Recipes'}
-                </Button>
-                <Button type="button" size="lg" variant={isListening ? 'destructive' : 'outline'} onClick={handleMicClick} disabled={isSubmitting}>
-                    <Mic className={`h-5 w-5 ${isListening ? 'text-destructive animate-pulse' : ''}`} />
-                    <span className="sr-only">Use voice command</span>
                 </Button>
             </div>
           </div>
