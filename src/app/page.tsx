@@ -12,9 +12,11 @@ import { RecipeDetailDialog } from '@/components/recipe-detail-dialog';
 import { getRecipeDetails } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { GetRecipeDetailsOutput } from '@/ai/flows/get-recipe-details';
+import { Onboarding } from '@/components/onboarding';
 
 export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [suggestedRecipes, setSuggestedRecipes] = useState<string[]>([]);
   const [savedRecipes, setSavedRecipes] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -26,6 +28,14 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
+      try {
+        const onboardingComplete = localStorage.getItem('onboardingComplete');
+        if (!onboardingComplete) {
+          setShowOnboarding(true);
+        }
+      } catch (e) {
+        console.error("Failed to check onboarding status from localStorage", e);
+      }
     }, 2000);
     return () => clearTimeout(timer);
   }, []);
@@ -40,6 +50,15 @@ export default function Home() {
       console.error("Failed to load saved recipes from localStorage", e);
     }
   }, []);
+
+  const handleOnboardingComplete = () => {
+    try {
+      localStorage.setItem('onboardingComplete', 'true');
+    } catch (e) {
+      console.error("Failed to save onboarding status to localStorage", e);
+    }
+    setShowOnboarding(false);
+  };
 
   const handleToggleSave = (recipe: string) => {
     let newSavedRecipes;
@@ -84,6 +103,10 @@ export default function Home() {
 
   if (showSplash) {
     return <SplashScreen />;
+  }
+  
+  if (showOnboarding) {
+    return <Onboarding onComplete={handleOnboardingComplete} />;
   }
 
   return (
