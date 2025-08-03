@@ -56,7 +56,8 @@ export function Onboarding({ onComplete }: OnboardingProps) {
             <Image 
               src={currentStep.image} 
               alt={currentStep.title} 
-              fill
+              width={400}
+              height={400}
               className="object-cover rounded-full shadow-2xl"
               data-ai-hint={currentStep.imageHint} 
             />
