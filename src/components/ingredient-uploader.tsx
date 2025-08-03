@@ -74,11 +74,11 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
   };
 
   return (
-    <Card className="overflow-hidden shadow-lg transition-shadow hover:shadow-xl bg-card">
+    <Card className="overflow-hidden shadow-lg transition-shadow duration-300 hover:shadow-xl bg-card">
       <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-8 items-center">
           <div
-            className="relative aspect-video w-full border-2 border-dashed border-muted-foreground/50 rounded-lg flex items-center justify-center cursor-pointer hover:border-primary transition-colors bg-background"
+            className="relative aspect-video w-full border-2 border-dashed border-muted-foreground/50 rounded-lg flex items-center justify-center cursor-pointer hover:border-primary transition-all duration-300 bg-background group"
             onClick={() => fileInputRef.current?.click()}
           >
             <input
@@ -90,9 +90,9 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
               capture="environment"
             />
             {photo ? (
-              <Image src={photo} alt="Ingredients" fill className="object-cover rounded-md" data-ai-hint="food ingredients"/>
+              <Image src={photo} alt="Ingredients" fill className="object-cover rounded-md transition-transform duration-300 group-hover:scale-105" data-ai-hint="food ingredients"/>
             ) : (
-              <div className="text-center text-muted-foreground p-4">
+              <div className="text-center text-muted-foreground p-4 transition-transform duration-300 group-hover:scale-110">
                 <Camera className="mx-auto h-12 w-12" />
                 <p className="mt-2 font-semibold">Click to upload a photo</p>
                 <p className="text-xs">or capture with your camera</p>
@@ -113,7 +113,7 @@ export function IngredientUploader({ setRecipes, setIsLoading }: IngredientUploa
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-                <Button type="submit" size="lg" className="w-full" disabled={!photo || isSubmitting}>
+                <Button type="submit" size="lg" className="w-full transform transition-transform duration-200 active:scale-95" disabled={!photo || isSubmitting}>
                    {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin"/> : <Wand2 className="mr-2 h-5 w-5"/>}
                    {isSubmitting ? 'Thinking...' : 'Find Recipes'}
                 </Button>

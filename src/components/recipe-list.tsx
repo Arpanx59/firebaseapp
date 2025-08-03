@@ -21,6 +21,7 @@ export function RecipeList({ recipes, onSave, savedRecipes, onRecipeClick }: Rec
             onSave={onSave}
             onRecipeClick={onRecipeClick}
             isSaved={savedRecipes.includes(recipe)}
+            animationDelay={`${index * 100}ms`}
           />
         ))}
       </div>

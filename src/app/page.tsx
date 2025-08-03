@@ -88,7 +88,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="py-8 px-4 sm:px-6 lg:px-8">
+      <header className="py-8 px-4 sm:px-6 lg:px-8 fade-in-up">
         <div className="mx-auto max-w-4xl flex items-center gap-4">
           <div className="bg-primary/20 p-2 rounded-full">
             <ChefHat className="h-10 w-10 text-primary" />
@@ -105,13 +105,15 @@ export default function Home() {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16">
-        <IngredientUploader
-          setRecipes={setSuggestedRecipes}
-          setIsLoading={setIsLoading}
-        />
+        <div className="fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <IngredientUploader
+            setRecipes={setSuggestedRecipes}
+            setIsLoading={setIsLoading}
+          />
+        </div>
 
         {isLoading && (
-          <div className="mt-12">
+          <div className="mt-12 fade-in-up" style={{ animationDelay: '0.4s' }}>
             <h2 className="text-2xl font-headline font-semibold mb-4">Finding delicious recipes for you...</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(3)].map((_, i) => (
@@ -128,7 +130,7 @@ export default function Home() {
         )}
         
         {!isLoading && suggestedRecipes.length > 0 && (
-          <div className="mt-12">
+          <div className="mt-12 fade-in-up" style={{ animationDelay: '0.4s' }}>
             <RecipeList
               recipes={suggestedRecipes}
               onSave={handleToggleSave}
@@ -139,7 +141,7 @@ export default function Home() {
         )}
 
         {savedRecipes.length > 0 && (
-          <div className="mt-16">
+          <div className="mt-16 fade-in-up" style={{ animationDelay: '0.6s' }}>
              <Separator className="my-8" />
             <SavedRecipes
               recipes={savedRecipes}
