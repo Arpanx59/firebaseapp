@@ -14,21 +14,21 @@ const onboardingSteps = [
         icon: <Camera className="h-16 w-16 text-primary" />,
         title: 'Welcome to IngrediSnap!',
         description: 'Snap a photo of your ingredients, and let us whip up recipe magic for you.',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://i.ibb.co/6bs551M/tomasz-bazylinski-n2-MoS-V-0-Gk-unsplash.jpg',
         imageHint: 'kitchen ingredients',
     },
     {
         icon: <UtensilsCrossed className="h-16 w-16 text-primary" />,
         title: 'Discover Delicious Recipes',
         description: 'Get instant recipe suggestions based on what you have on hand. No more dinner dilemmas!',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://i.ibb.co/6bs551M/tomasz-bazylinski-n2-Mo-S-V-0-Gk-unsplash.jpg',
         imageHint: 'delicious food',
     },
     {
         icon: <Heart className="h-16 w-16 text-primary" />,
         title: 'Save Your Favorites',
         description: 'Fell in love with a recipe? Save it for later and build your personal cookbook.',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://i.ibb.co/6bs551M/tomasz-bazylinski-n2-Mo-S-V-0-Gk-unsplash.jpg',
         imageHint: 'cookbook recipe',
     }
 ];
