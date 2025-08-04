@@ -14,7 +14,7 @@ const onboardingSteps = [
         icon: <Camera className="h-16 w-16 text-primary" />,
         title: 'Welcome to IngrediSnap!',
         description: 'Snap a photo of your ingredients, and let us whip up recipe magic for you.',
-        image: 'https://i.ibb.co/6bs551M/tomasz-bazylinski-n2-MoS-V-0-Gk-unsplash.jpg',
+        image: 'https://freeimage.host/i/F4VIR8x',
         imageHint: 'kitchen ingredients',
     },
     {
